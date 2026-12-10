@@ -60,7 +60,7 @@ app.post("/login", async(req,res) => {
         if(!isMatch){
             return res.status(400).json({ message : "Check Password"})
         }
-        res.status(200).json({message : "welcome back!!"})
+        res.status(200).json({message : "welcome back!!", user : user.name})
     })
 })
 //________________CAR FOR RENTAL__________________\\
