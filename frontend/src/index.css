@@ -214,6 +214,19 @@ button{
   letter-spacing: 0.5px;
   font-weight: bold;
 }
+.type2 {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  background: #1b8501;
+  color: #ffffff;
+  padding: 5px 12px;
+  border-radius: 20px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  font-weight: bold;
+}
 .car-name {
   font-size: 1.2rem;
   color: #111827;
@@ -257,6 +270,7 @@ button{
         border-bottom: 1px solid black;
         border-radius: 0;
         margin: 0;
+        width: 100%;
     }
 
     .menu-icon {
@@ -412,7 +426,7 @@ button{
 }
 .card{
    background: #ffffff;
-   width: 22rem;
+   width: 24rem;
    border-radius: 14px;
    overflow: hidden;
    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);

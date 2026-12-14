@@ -1,4 +1,23 @@
+import axios from 'axios'
+import { useState, useEffect} from 'react'
 function AvailableCar() {
+  const [cars,setCars] = useState([]);
+  const [rents,setRent] = useState([]);
+  useEffect(() => {
+    axios.get('http://localhost:3000/cfs/read')
+    .then(res => {
+      console.log(res.data)
+      setCars(res.data.result || res.data)
+    }).catch(err => console.log(err))
+  },[]);
+useEffect(() => {
+  axios.get('http://localhost:3000/cfr/read')
+  .then(res => {
+    console.log(res.data)
+    setRent(res.data.result || res.data)
+
+  }).catch(err => console.log(err))
+},[])
   return (
     <div className="available-page">
       <div className="available-intro">
@@ -18,131 +37,63 @@ function AvailableCar() {
         </div>
       </div>
       <div className="available-cards">
-        <div className="card">
+        {/* for sell */}
+        { cars.map((car) => {
+          return(
+          <div className="card" key={car.car_id}>
           <div className="card-img">
             <img src="/public/welcome-banner.jpg" alt="" />
             <span className="type">For Sell</span>
           </div>
           <div className="card-content">
             <div className="card-header">
-              <h2 className="car-name">Car Name</h2>
-              <span className="car-price">Money</span>
+              <h2 className="car-name">{car.car_name}</h2>
+              <span className="car-price"><b style={{color: 'black'}}>Price: </b>{car.price_per_car}$</span>
             </div>
             <div className="car-specs">
-              <span>Available Seat</span>
-              <span>Condition</span>
-              <span>Hybrid</span>
+              <span>Available: <b>{car.available_seat}</b></span>
+              <span>Condition: <b>Good</b></span>
+              <span>Transimmisition: <b>{car.transmission}</b></span>
             </div>
             <div className="card-action">
-              <button>View Details</button>
+              <button>But Now</button>
             </div>
           </div>
         </div>
-        <div className="card">
+          );
+      })}
+        {/* for rent */}
+
+        {rents.map((rent) => {
+          return(
+        <div className="card" key={rent.car_id}>
           <div className="card-img">
             <img src="/public/welcome-banner.jpg" alt="" />
-            <span className="type">For Sell</span>
+            <span className="type2">For Rent</span>
           </div>
           <div className="card-content">
             <div className="card-header">
-              <h2 className="car-name">Car Name</h2>
-              <span className="car-price">Money</span>
-            </div>
-            <div className="car-specs">
-              <span>Available Seat</span>
-              <span>Condition</span>
-              <span>Hybrid</span>
-            </div>
-            <div className="card-action">
-              <button>View Details</button>
-            </div>
-          </div>
-        </div>
-        <div className="card">
-          <div className="card-img">
-            <img src="/public/welcome-banner.jpg" alt="" />
-            <span className="type">For Sell</span>
-          </div>
-          <div className="card-content">
-            <div className="card-header">
-              <h2 className="car-name">Car Name</h2>
-              <span className="car-price">Money</span>
-            </div>
-            <div className="car-specs">
-              <span>Available Seat</span>
-              <span>Condition</span>
-              <span>Hybrid</span>
-            </div>
-            <div className="card-action">
-              <button>View Details</button>
-            </div>
-          </div>
-        </div>
-        <div className="card">
-          <div className="card-img">
-            <img src="/public/welcome-banner.jpg" alt="" />
-            <span className="type">For Rent</span>
-          </div>
-          <div className="card-content">
-            <div className="card-header">
-              <h2 className="car-name">Car Name</h2>
+              <h2 className="car-name">{rent.car_name}</h2>
               <span className="car-price">Price</span>
             </div>
             <div className="car-specs">
-              <span>Per Day: <b>40$</b></span>
-              <span>Per Week: <b>300$</b></span>
-              <span>Per Mouth: <b>500$</b></span>
+              <span>Per Day: <b>{rent.price_per_day}$</b></span>
+              <span>Per Week: <b>{rent.price_per_week}$</b></span>
+              <span>Per Mouth: <b>{rent.price_per_month}0$</b></span>
             </div>
             <div className="car-specs">
-              <span>Available Seat</span>
-              <span>Condition</span>
-              <span>Hybrid</span>
+              <span>Available Seat: <b>{rent.available_seat}</b></span>
+              <span>Condition: <b>Good</b></span>
+              <span>Transmission: <b>{rent.transmission}</b></span>
             </div>
             <div className="card-action">
-              <button>View Details</button>
+              <button>Rent Now</button>
             </div>
           </div>
         </div>
-        <div className="card">
-          <div className="card-img">
-            <img src="/public/welcome-banner.jpg" alt="" />
-            <span className="type">Sell</span>
-          </div>
-          <div className="card-content">
-            <div className="card-header">
-              <h2 className="car-name">Car Name</h2>
-              <span className="car-price">Money</span>
-            </div>
-            <div className="car-specs">
-              <span>Available Seat</span>
-              <span>Condition</span>
-              <span>Hybrid</span>
-            </div>
-            <div className="card-action">
-              <button>View Details</button>
-            </div>
-          </div>
-        </div>
-        <div className="card">
-          <div className="card-img">
-            <img src="/public/welcome-banner.jpg" alt="" />
-            <span className="type">Sell</span>
-          </div>
-          <div className="card-content">
-            <div className="card-header">
-              <h2 className="car-name">Car Name</h2>
-              <span className="car-price">Money</span>
-            </div>
-            <div className="car-specs">
-              <span>Available Seat</span>
-              <span>Condition</span>
-              <span>Hybrid</span>
-            </div>
-            <div className="card-action">
-              <button>View Details</button>
-            </div>
-          </div>
-        </div>
+        
+          );
+       })}
       </div>
     </div>
   );
