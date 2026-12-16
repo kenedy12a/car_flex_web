@@ -273,6 +273,36 @@ app.delete("/category/delete/:id",(req,res) => {
         return res.status(200).json({ message : "Category Deleted Sucussesful"})
     })
 })
+//contact form 
 
+app.post('/contact', (req, res) => {
+    const { name, email, message } = req.body;
+
+
+    const sql = 'INSERT INTO contact (name, email, message) VALUES (?, ?, ?)';
+    
+    conn.query(sql, [name, email, message], (err, result) => {
+        if (err) {
+            console.error('Error', err);
+            return res.status(500).json({ error: 'internal server error.' });
+        }
+        return res.status(201).json({ 
+            message: 'Sucussesful!', 
+            id: result.insertId 
+        });
+    });
+});
+
+//Gusoma ubutumwa bwose (Ushobora kuzayikoresha kuri Admin Page)
+app.get('/contact/read', (req, res) => {
+    const sql = 'SELECT * FROM contact ORDER BY created_at DESC';
+    
+    conn.query(sql, (err, results) => {
+        if (err) {
+            return res.status(500).json({ error: err.message });
+        }
+        return res.json(results);
+    });
+});
 const PORT = process.env.PORT || 3000
 app.listen(PORT, () => { console.log("server is running on 3000 port") }) 
