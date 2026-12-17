@@ -36,6 +36,10 @@ useEffect(() => {
           <img src="/public/welcome-banner.jpg" alt="img" />
         </div>
       </div>
+      <div className="search-bar">
+        <input type="text" placeholder="Search Your Exotic Car" />
+        <button className="search-button">🔍</button>
+      </div>
       <div className="available-cards">
         {/* for sell */}
         { cars.map((car) => {
