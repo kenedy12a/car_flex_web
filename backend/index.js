@@ -11,7 +11,7 @@ app.use(cors({
 }));
 
 
-//sign up
+//sign up 
 
 app.post("/register", async(req,res) => {
     //gufata input
@@ -68,6 +68,43 @@ app.post("/login", async(req,res) => {
         res.status(200).json({message : "welcome back!!", user : user.name})
     })
 })
+
+//search a car
+
+app.get('/api/cars/search', (req, res) => {
+  const q = req.query.q || '';
+  const searchValue = `%${q}%`;
+
+  const sql = `
+    SELECT 
+      car_id, 
+      car_name, 
+      available_seat, 
+      transmission, 
+      price_per_car AS price, 
+      'For Sale' AS type 
+    FROM car_for_sale 
+    WHERE car_name LIKE ? OR transmission LIKE ?
+
+    UNION ALL
+
+    SELECT 
+      car_id, 
+      car_name, 
+      available_seat, 
+      transmission, 
+      price_per_day AS price, 
+      'For Rent' AS type 
+    FROM car_for_rental 
+    WHERE car_name LIKE ? OR transmission LIKE ?
+  `;
+
+  conn.query(sql, [searchValue, searchValue, searchValue, searchValue], (err, data) => {
+    if (err) return res.status(500).json(err);
+    return res.json(data);
+  });
+});
+
 //________________CAR FOR RENTAL__________________\\
 //Add car for rental
 app.post("/cfr/instert", (req,res) => {
@@ -214,18 +251,55 @@ app.post("/category/insert",(req,res) => {
         return res.status(201).json({message : "category created succusesful"})
     })
 })
-//Get All Category
+// 1. Kuzana categories zose
+app.get('/api/categories', (req, res) => {
+  const sql = 'SELECT * FROM categories';
+  conn.query(sql, (err, data) => {
+    if (err) {
+      console.error("Database Error (/api/categories):", err);
+      return res.status(500).json({ error: err.message });
+    }
+    return res.json(data);
+  });
+});
 
-app.get("/category/read", (req,res) => {
-    const sql = "SELECT * FROM categories";
-    conn.query(sql,(err,result) => {
-        if(err){
-            console.log(err)
-            return res.status(500).json({ message : "Internal Server Error"})
-        }
-        return res.status(200).json({message : "Read All Categories", result})
-    })
-})
+// 2. Kuzana imodoka za category imwe (zivuye muri car_for_sale na car_for_rental)
+app.get('/api/categories/:id/cars', (req, res) => {
+  const categoryId = req.params.id;
+
+  const sql = `
+    SELECT 
+      car_id, 
+      car_name, 
+      available_seat, 
+      transmission, 
+      price_per_car AS price, 
+      'For Sale' AS type 
+    FROM car_for_sale 
+    WHERE category_id = ?
+
+    UNION ALL
+
+    SELECT 
+      car_id, 
+      car_name, 
+      available_seat, 
+      transmission, 
+      price_per_day AS price, 
+      'For Rent' AS type 
+    FROM car_for_rental 
+    WHERE category_id = ?
+  `;
+
+  conn.query(sql, [categoryId, categoryId], (err, data) => {
+    if (err) {
+      console.error("Database Error (/api/categories/:id/cars):", err);
+      return res.status(500).json({ error: err.message });
+    }
+    return res.json(data);
+  });
+});
+
 //Get One Category
 app.get("/category/read/:id",(req,res) =>{
     const id = req.params.id;
@@ -304,5 +378,8 @@ app.get('/contact/read', (req, res) => {
         return res.json(results);
     });
 });
+
+
+
 const PORT = process.env.PORT || 3000
 app.listen(PORT, () => { console.log("server is running on 3000 port") }) 

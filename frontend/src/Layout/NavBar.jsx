@@ -24,7 +24,6 @@ const toggleMenu = () => {
       <ul className={menuOpen ? "navbar_link active" : "navbar_link"}>
         <li><Link className='atag' to="/" onClick={closeMenu}>Home</Link></li>
         <li><Link className='atag' to="/Component/AvailableCar" onClick={closeMenu}>Available Car</Link></li>
-        <li><Link className='atag' to="/Component/CarType" onClick={closeMenu}>Car Type</Link></li>
         <li><Link className='atag' to="/Component/Categories" onClick={closeMenu}>Categories</Link></li>
         <li><Link className='atag' to="/Component/Contact" onClick={closeMenu}>Contact us</Link></li>
       </ul>

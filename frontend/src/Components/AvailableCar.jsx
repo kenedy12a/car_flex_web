@@ -3,6 +3,9 @@ import { useState, useEffect} from 'react'
 function AvailableCar() {
   const [cars,setCars] = useState([]);
   const [rents,setRent] = useState([]);
+  const [searchTerm, setSearchTerm] = useState("");
+  const [hasSearched, setHasSearched] = useState(false);
+  const [searchResults, setSearchResults] = useState([]);
   useEffect(() => {
     axios.get('http://localhost:3000/cfs/read')
     .then(res => {
@@ -18,6 +21,23 @@ useEffect(() => {
 
   }).catch(err => console.log(err))
 },[])
+const handleSearch = async () => {
+  if (!searchTerm.trim()) {
+    setHasSearched(false);
+    setSearchResults([]);
+    return;
+  }
+
+  try {
+    const res = await axios.get(`http://localhost:3000/api/cars/search?q=${searchTerm}`);
+    setSearchResults(Array.isArray(res.data) ? res.data : []);
+    setHasSearched(true);
+  } catch (err) {
+    console.error("Error searching cars:", err);
+  }
+};
+
+
   return (
     <div className="available-page">
       <div className="available-intro">
@@ -36,10 +56,56 @@ useEffect(() => {
           <img src="/public/welcome-banner.jpg" alt="img" />
         </div>
       </div>
-      <div className="search-bar">
-        <input type="text" placeholder="Search Your Exotic Car" />
-        <button className="search-button">🔍</button>
-      </div>
+<div className="search-bar">
+  <input
+    type="text"
+    placeholder="Search Your Exotic Car"
+    value={searchTerm}
+    onChange={(e) => setSearchTerm(e.target.value)}
+    onKeyDown={(e) => e.key === "Enter" && handleSearch()} // Triggers search on Enter key
+  />
+  <button className="search-button" onClick={handleSearch}>
+    🔍
+  </button>
+</div>
+
+{/* car result */}
+{hasSearched && (
+  <div className="cars-results">
+    {searchResults.length > 0 ? (
+      searchResults.map((car, index) => (
+        <div className="card" key={`${car.type}-${car.car_id}-${index}`}>
+          <div className="card-img">
+            <img src="/welcome-banner.jpg" alt={car.car_name} />
+            <span className="type">{car.type}</span>
+          </div>
+          <div className="card-content">
+            <div className="card-header">
+              <h2 className="car-name">{car.car_name}</h2>
+              <span className="car-price">
+                <b style={{ color: 'black' }}>Price: </b>
+                {car.price}$ {car.type === 'For Rent' ? '/day' : ''}
+              </span>
+            </div>
+            <div className="car-specs">
+              <span>Available: <b>{car.available_seat}</b></span>
+              <span>Condition: <b>Good</b></span>
+              <span>Transmission: <b>{car.transmission}</b></span>
+            </div>
+            <div className="card-action">
+              <button>{car.type === 'For Sale' ? 'Buy Now' : 'Rent Now'}</button>
+            </div>
+          </div>
+        </div>
+      ))
+    ) : (
+      <p>No cars found matching your search.</p>
+    )}
+  </div>
+)}
+
+
+
       <div className="available-cards">
         {/* for sell */}
         { cars.map((car) => {
