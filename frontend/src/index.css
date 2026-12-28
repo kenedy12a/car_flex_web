@@ -394,6 +394,13 @@ button{
   font-weight: 500;
 }
 
+.cars-results{
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 25px;
+  margin-top: 20px;
+  margin-bottom: 40px;
+}
 @media screen and (max-width: 768px) {
      /* nav bar */
 
@@ -660,6 +667,12 @@ button{
   align-items: center;
   margin-left: -2rem;
   gap: 10px;
+}
+.cars-results{
+  display: block;
+  margin-top: 20px;
+  margin-bottom: 40px;
+  gap: 70px;
 }
 }
 
