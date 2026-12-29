@@ -119,15 +119,16 @@ function AvailableCar() {
                 className="card"
                 key={`${car.type}-${car.car_id}-${index}`}
               >
-                <div className="card-img">
-                  <img
-                    src={getCarImage(car)}
-                    alt={car.car_name}
-                    onError={handleImageError}
-                  />
+<div className="card-img">
+  <img 
+    src={car.car_image || '/welcome-banner.jpg'} 
+    alt={car.car_name} 
+  />
+  <span className={car.type === 'For Sale' ? 'type' : 'type2'}>
+    {car.type}
+  </span>
+</div>
 
-                  <span className="type">{car.type}</span>
-                </div>
 
                 <div className="card-content">
                   <div className="card-header">
@@ -175,11 +176,11 @@ function AvailableCar() {
         {cars.map((car) => (
           <div className="card" key={`sale-${car.car_id}`}>
             <div className="card-img">
-              <img
-                src={getCarImage(car)}
-                alt={car.car_name}
-                onError={handleImageError}
-              />
+                <img 
+                  src={car.car_image || '/welcome-banner.jpg'} 
+                  alt={car.car_name} 
+                />
+
 
               <span className="type">For Sale</span>
             </div>

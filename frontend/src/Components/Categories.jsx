@@ -1,4 +1,4 @@
-import{ useState, useEffect, useRef } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import axios from 'axios';
 
 function Categories() {
@@ -61,6 +61,7 @@ function Categories() {
         <p>Choose a vehicle style that fits your journey</p>
       </div>
 
+      {/* 1. AMA-CARDS YA CATEGORIES (Hano dukoresha cat.category_image) */}
       <div className="category-grid">
         {categories.length > 0 ? (
           categories.map((cat) => (
@@ -69,7 +70,10 @@ function Categories() {
               className={`cat-card ${selectedCategory?.category_id === cat.category_id ? 'active-cat' : ''}`}
             >
               <div className="cat-card-img">
-                <img src="/welcome-banner.jpg" alt={cat.category_name} />
+                <img 
+                  src={cat.category_image || '/welcome-banner.jpg'} 
+                  alt={cat.category_name} 
+                />
                 <div className="cat-overlay"></div>
               </div>
 
@@ -90,6 +94,7 @@ function Categories() {
         )}
       </div>
 
+      {/* 2. IMODOKA ZIRI MURI CATEGORY YATORANYIJWE (Hano dukoresha car.car_image) */}
       {selectedCategory && (
         <div className="selected-category-results" ref={carsSectionRef}>
           <div className="results-banner">
@@ -108,7 +113,10 @@ function Categories() {
               categoryCars.map((car, index) => (
                 <div className="card" key={`${car.type}-${car.car_id}-${index}`}>
                   <div className="card-img">
-                    <img src="/welcome-banner.jpg" alt={car.car_name} />
+                    <img 
+                      src={car.car_image || '/welcome-banner.jpg'} 
+                      alt={car.car_name} 
+                    />
                     <span className={car.type === 'For Sale' ? 'type' : 'type2'}>
                       {car.type}
                     </span>

@@ -81,6 +81,7 @@ app.get('/api/cars/search', (req, res) => {
       car_name, 
       available_seat, 
       transmission, 
+      car_image, 
       price_per_car AS price, 
       'For Sale' AS type 
     FROM car_for_sale 
@@ -93,6 +94,7 @@ app.get('/api/cars/search', (req, res) => {
       car_name, 
       available_seat, 
       transmission, 
+      car_image, 
       price_per_day AS price, 
       'For Rent' AS type 
     FROM car_for_rental 
@@ -273,6 +275,7 @@ app.get('/api/categories/:id/cars', (req, res) => {
       car_name, 
       available_seat, 
       transmission, 
+      car_image, 
       price_per_car AS price, 
       'For Sale' AS type 
     FROM car_for_sale 
@@ -285,6 +288,7 @@ app.get('/api/categories/:id/cars', (req, res) => {
       car_name, 
       available_seat, 
       transmission, 
+      car_image, 
       price_per_day AS price, 
       'For Rent' AS type 
     FROM car_for_rental 
@@ -292,14 +296,10 @@ app.get('/api/categories/:id/cars', (req, res) => {
   `;
 
   conn.query(sql, [categoryId, categoryId], (err, data) => {
-    if (err) {
-      console.error("Database Error (/api/categories/:id/cars):", err);
-      return res.status(500).json({ error: err.message });
-    }
+    if (err) return res.status(500).json(err);
     return res.json(data);
   });
 });
-
 //Get One Category
 app.get("/category/read/:id",(req,res) =>{
     const id = req.params.id;
