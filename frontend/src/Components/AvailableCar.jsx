@@ -1,6 +1,8 @@
-
 import axios from 'axios';
 import { useState, useEffect } from 'react';
+
+
+const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:3000';
 
 function AvailableCar() {
   const [cars, setCars] = useState([]);
@@ -17,7 +19,7 @@ function AvailableCar() {
   };
 
   useEffect(() => {
-    axios.get('http://localhost:3000/cfs/read')
+    axios.get(`${API_URL}/cfs/read`)
       .then(res => {
         console.log('Cars for sale:', res.data);
         setCars(res.data.result || res.data);
@@ -26,7 +28,7 @@ function AvailableCar() {
   }, []);
 
   useEffect(() => {
-    axios.get('http://localhost:3000/cfr/read')
+    axios.get(`${API_URL}/cfr/read`)
       .then(res => {
         console.log('Cars for rent:', res.data);
         setRent(res.data.result || res.data);
@@ -43,7 +45,7 @@ function AvailableCar() {
 
     try {
       const res = await axios.get(
-        `http://localhost:3000/api/cars/search?q=${encodeURIComponent(searchTerm.trim())}`
+        `${API_URL}/api/cars/search?q=${encodeURIComponent(searchTerm.trim())}`
       );
 
       console.log('Search results:', res.data);
@@ -119,16 +121,16 @@ function AvailableCar() {
                 className="card"
                 key={`${car.type}-${car.car_id}-${index}`}
               >
-<div className="card-img">
-  <img 
-    src={car.car_image || '/welcome-banner.jpg'} 
-    alt={car.car_name} 
-  />
-  <span className={car.type === 'For Sale' ? 'type' : 'type2'}>
-    {car.type}
-  </span>
-</div>
-
+                <div className="card-img">
+                  <img 
+                    src={getCarImage(car)} 
+                    alt={car.car_name} 
+                    onError={handleImageError}
+                  />
+                  <span className={car.type === 'For Sale' ? 'type' : 'type2'}>
+                    {car.type}
+                  </span>
+                </div>
 
                 <div className="card-content">
                   <div className="card-header">
@@ -176,12 +178,11 @@ function AvailableCar() {
         {cars.map((car) => (
           <div className="card" key={`sale-${car.car_id}`}>
             <div className="card-img">
-                <img 
-                  src={car.car_image || '/welcome-banner.jpg'} 
-                  alt={car.car_name} 
-                />
-
-
+              <img 
+                src={getCarImage(car)} 
+                alt={car.car_name} 
+                onError={handleImageError}
+              />
               <span className="type">For Sale</span>
             </div>
 

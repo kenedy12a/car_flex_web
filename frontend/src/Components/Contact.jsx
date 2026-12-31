@@ -1,6 +1,8 @@
 import { useState } from 'react';
 import axios from 'axios';
 
+const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:3000';
+
 function Contact() {
   const [formData, setFormData] = useState({
     name: '',
@@ -18,7 +20,7 @@ function Contact() {
     e.preventDefault();
     setStatus('Sending...');
 
-    axios.post('http://localhost:3000/contact', formData)
+    axios.post(`${API_URL}/contact`, formData)
       .then(() => {
         setStatus('Message sent successfully!');
         setFormData({ name: '', email: '', message: '' });
@@ -40,7 +42,7 @@ function Contact() {
           <h2>Get in Touch</h2>
           <p><strong>Location:</strong> Kigali, Rwanda</p>
           <p><strong>Phone / WhatsApp:</strong> +250 780 120 441</p>
-          <p><strong>Email:</strong>carflexrwanda@gmail.com</p>
+          <p><strong>Email:</strong> carflexrwanda@gmail.com</p>
           <p><strong>Working Hours:</strong> Mon - Sat, 8:00 AM - 6:00 PM</p>
         </div>
 

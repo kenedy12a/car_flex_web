@@ -1,6 +1,9 @@
 import { useState, useEffect, useRef } from 'react';
 import axios from 'axios';
 
+
+const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:3000';
+
 function Categories() {
   const [categories, setCategories] = useState([]);
   const [selectedCategory, setSelectedCategory] = useState(null);
@@ -12,7 +15,7 @@ function Categories() {
   useEffect(() => {
     const fetchCategories = async () => {
       try {
-        const res = await axios.get('http://localhost:3000/api/categories');
+        const res = await axios.get(`${API_URL}/api/categories`);
         const catsList = Array.isArray(res.data)
           ? res.data
           : Array.isArray(res.data.result)
@@ -34,7 +37,7 @@ function Categories() {
     setLoading(true);
 
     try {
-      const res = await axios.get(`http://localhost:3000/api/categories/${category.category_id}/cars`);
+      const res = await axios.get(`${API_URL}/api/categories/${category.category_id}/cars`);
       const carsList = Array.isArray(res.data)
         ? res.data
         : Array.isArray(res.data.result)
