@@ -13,11 +13,12 @@ const conn = mysql.createPool({
   }
 })
 
-conn.connect((err) => {
-    if(err){
-        console.log("connection was failed")
-        return;
-    }
-    console.log("connection was sucussesful")
-})
+conn.getConnection((err, connection) => {
+  if (err) {
+    console.error('Database connection failed:', err);
+  } else {
+    console.log('Connected to TiDB MySQL database!');
+    connection.release();
+  }
+});
 export default conn;
