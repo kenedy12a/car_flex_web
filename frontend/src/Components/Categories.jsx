@@ -61,7 +61,7 @@ function Categories() {
         <p>Choose a vehicle style that fits your journey</p>
       </div>
 
-      {/* 1. AMA-CARDS YA CATEGORIES (Hano dukoresha cat.category_image) */}
+      {/* 1. AMA-CARDS YA CATEGORIES */}
       <div className="category-grid">
         {categories.length > 0 ? (
           categories.map((cat) => (
@@ -94,7 +94,7 @@ function Categories() {
         )}
       </div>
 
-      {/* 2. IMODOKA ZIRI MURI CATEGORY YATORANYIJWE (Hano dukoresha car.car_image) */}
+      {/* 2. IMODOKA ZIRI MURI CATEGORY YATORANYIJWE */}
       {selectedCategory && (
         <div className="selected-category-results" ref={carsSectionRef}>
           <div className="results-banner">
